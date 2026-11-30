@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>test-design.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="orangehrm-demo---test-strategy-and-design">OrangeHRM Demo - Test Strategy and Design</h1>
+<h2 id="scope-and-strategy">Scope and strategy</h2>
+<p>Test the OrangeHRM Open Source Demo at <code>https://opensource-demo.orangehrmlive.com/web/index.php/auth/login</code> with Playwright and TypeScript. The cases cover the 12 visible modules through authentication, navigation, existing records, filters, validation, and cross-module checks.</p>
+<ul>
+<li>Use the public demo only. It is shared, so the cases are read-only: do not save valid forms, submit transactions, approve, reject, delete, purge, punch in/out, or publish records. Submitting an intentionally empty form solely to check required-field validation is allowed.</li>
+<li>Existing records and permissions can change or be reset by other users. Each case uses specific observed data in its steps. If a required record, relationship, option, or account is unavailable, mark the case <strong>blocked: demo data changed</strong>; do not substitute a random record or treat missing data as a product defect. Recheck the record before reporting a failure.</li>
+<li>Negative cases use deliberately invalid, fixed input; these values are not claimed to be existing records.</li>
+<li>Run each case in a fresh browser context. Use role/label locators and web-first assertions; do not rely on fixed sleeps, row positions, or changing record counts.</li>
+<li>Run critical authentication and employee lookup checks first, followed by business-module checks and lower-risk navigation. Capture the case ID, actual result, and evidence in the Playwright HTML report; use retry traces when a retry runs.</li>
+<li>The public demo does not safely support proving create/update/delete, approval, role-restriction, and other state-changing workflows in this read-only scope. Their forms and navigation can be checked, but successful transactions and their downstream effects remain <strong>not verified</strong>.</li>
+</ul>
+<h2 id="test-cases">Test cases</h2>
+<h3 id="auth-01---sign-in-and-end-the-session">AUTH-01 - Sign in and end the session</h3>
+<p><strong>Priority / severity:</strong> P0 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Open <code>https://opensource-demo.orangehrmlive.com/web/index.php/auth/login</code>.</td>
+<td>Username, Password, and Login are visible.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter username <code>Admin</code> and password <code>admin123</code>; select Login.</td>
+<td>The Dashboard opens and the module navigation is visible.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select PIM.</td>
+<td>The Employee Information search page opens.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Open the profile menu and select Logout. Navigate directly to <code>/web/index.php/pim/viewEmployeeList</code>.</td>
+<td>The login page is shown; the protected employee list is not accessible without signing in again.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auth-02---reject-invalid-credentials">AUTH-02 - Reject invalid credentials</h3>
+<p><strong>Priority / severity:</strong> P0 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Open the login page in a fresh browser context. Enter <code>Admin</code> and <code>WrongPasswordForQAOnly</code>.</td>
+<td>The username and deliberately invalid password are entered.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Select Login once.</td>
+<td><strong>Invalid credentials</strong> appears; the user remains on the login page and the Dashboard is not displayed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Navigate directly to <code>/web/index.php/pim/viewEmployeeList</code>.</td>
+<td>The login page is displayed instead of the protected employee list.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auth-03---validate-required-login-fields">AUTH-03 - Validate required login fields</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Open the login page and select Login with username and password empty.</td>
+<td>Required-field validation appears for both fields; the login page remains open.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter username <code>Admin</code>, leave the password empty, and select Login.</td>
+<td>Password remains required and the user is not authenticated.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="adm-01---find-the-demo-administrator">ADM-01 - Find the demo administrator</h3>
+<p><strong>Priority / severity:</strong> P1 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; select Admin &gt; User Management &gt; Users.</td>
+<td>System Users and its search controls are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>Admin</code> in Username and select Search.</td>
+<td>A row for username <code>Admin</code> is displayed with role <code>Admin</code>, employee <code>Archana Singh</code>, and status <code>Enabled</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Reset.</td>
+<td>Search filters clear and the user list is restored without relying on its total.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="adm-02---review-job-and-organization-configuration">ADM-02 - Review job and organization configuration</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Admin &gt; Job &gt; Job Titles.</td>
+<td>Job Titles opens and includes <code>HR Manager</code> and <code>QA Engineer</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open Admin &gt; Organization &gt; Structure.</td>
+<td>The organization structure opens and includes <code>Human Resources</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Admin &gt; Organization &gt; Locations.</td>
+<td>The locations list opens and includes <code>New York Sales Office</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Return to PIM &gt; Employee List and open the Job Title and Sub Unit filters.</td>
+<td><code>HR Manager</code> and <code>Human Resources</code> are available as filter options.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pim-01---find-and-open-an-existing-employee">PIM-01 - Find and open an existing employee</h3>
+<p><strong>Priority / severity:</strong> P0 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open PIM &gt; Employee List.</td>
+<td>Employee Information search controls appear.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>1414</code> in Employee Id and select Search.</td>
+<td>The result includes ID <code>1414</code>, first and middle name <code>Archana Arora</code>, last name <code>Singh</code>, job title <code>HR Manager</code>, and sub-unit <code>Human Resources</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open the matching employee row.</td>
+<td>The employee profile opens for <code>Archana Singh</code>; Personal Details show employee ID <code>1414</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Return to Employee List, enter <code>1414</code> again, and select Reset.</td>
+<td>The ID filter clears and the list is restored.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pim-02---search-for-an-absent-employee">PIM-02 - Search for an absent employee</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open PIM &gt; Employee List.</td>
+<td>The employee search form is displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>999999999</code> in Employee Id and select Search.</td>
+<td><strong>No Records Found</strong> is displayed; no previous employee row remains in the results.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Reset.</td>
+<td>The ID filter clears and the unfiltered list is shown.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pim-03---inspect-employee-creation-and-reports">PIM-03 - Inspect employee creation and reports</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open PIM &gt; Add Employee.</td>
+<td>The add-employee form displays name and employee ID controls.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Leave the required name fields empty and select Save.</td>
+<td>Required-field validation appears and no employee is created.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open PIM &gt; Reports.</td>
+<td>The employee reports list and its search controls are displayed.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Return to Employee List, search employee ID <code>1414</code>, and open the matching profile's Job section.</td>
+<td>The profile belongs to <code>Archana Singh</code>; the Job section is available for inspection. Do not select termination or save controls.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lea-01---review-leave-configuration-and-application-availability">LEA-01 - Review leave configuration and application availability</h3>
+<p><strong>Priority / severity:</strong> P1 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Leave &gt; Configure &gt; Leave Types.</td>
+<td>The list includes <code>CAN - Personal</code> and <code>US - Vacation</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open Leave &gt; Apply and inspect Leave Type and Leave Balance.</td>
+<td>The application form and current balance are displayed. If there are no leave types with balance, the form indicates that none are available; do not submit a request.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Leave &gt; My Leave.</td>
+<td>The signed-in user's leave filters and results or empty state are displayed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lea-02---review-leave-requests-and-entitlement-screens">LEA-02 - Review leave requests and entitlement screens</h3>
+<p><strong>Priority / severity:</strong> P1 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Leave &gt; Leave List.</td>
+<td>Date, status, leave type, employee, and sub-unit filters are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Set the status filter to <code>Pending Approval</code> and select Search.</td>
+<td>Every displayed request has a pending-approval status, or <strong>No Records Found</strong> is shown. Do not approve or reject a request.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Leave &gt; Entitlements and review the available entitlement options; open Reports and review its report options.</td>
+<td>The entitlement and report navigation options are displayed without changing balances.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Open Assign Leave.</td>
+<td>The employee, leave type, and date controls are displayed; do not assign leave.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tim-01---inspect-timesheet-and-attendance-navigation">TIM-01 - Inspect timesheet and attendance navigation</h3>
+<p><strong>Priority / severity:</strong> P1 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; select Time.</td>
+<td>The employee timesheet selection page and Timesheets, Attendance, Reports, and Project Info menus are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open Timesheets &gt; My Timesheets.</td>
+<td>The signed-in user's timesheet page shows its period and a timesheet or an empty state. Do not create or submit a timesheet.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Attendance and inspect its menu; open Reports and inspect its menu.</td>
+<td>The available attendance and time-report options are visible. Do not punch in or out.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Return to the employee timesheet selection screen and select View with Employee Name empty.</td>
+<td>Required-field validation is shown; no employee timesheet is opened.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tim-02---find-an-existing-project">TIM-02 - Find an existing project</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Time &gt; Project Info &gt; Projects.</td>
+<td>The project search form and project list are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>General HR</code> in Project, select the <code>General HR Tasks</code> suggestion, and select Search.</td>
+<td>A result for project <code>General HR Tasks</code> and customer <code>Internal</code> is displayed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Reset.</td>
+<td>Project and customer filters clear; the list is restored.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rec-01---review-an-existing-vacancy-and-candidate-list">REC-01 - Review an existing vacancy and candidate list</h3>
+<p><strong>Priority / severity:</strong> P1 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Recruitment &gt; Vacancies.</td>
+<td>The vacancy search form and list are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Find <code>Payroll Administrator</code> in the list.</td>
+<td>Its job title is <code>Payroll Administrator</code>, hiring manager is <code>Archana Singh</code>, and status is <code>Active</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Recruitment &gt; Candidates and select <code>Shortlisted</code> in Status; select Search.</td>
+<td>Each displayed candidate has status <code>Shortlisted</code>, or the page shows <strong>No Records Found</strong>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Select Reset.</td>
+<td>Candidate filters clear and the list is restored. Do not change any candidate status.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rec-02---reject-an-invalid-candidate-filter">REC-02 - Reject an invalid candidate filter</h3>
+<p><strong>Priority / severity:</strong> P2 / S3</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Recruitment &gt; Candidates.</td>
+<td>Candidate search controls are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>NoSuchCandidateQA-0001</code> in Candidate Name without selecting a suggestion; select Search.</td>
+<td><strong>Invalid</strong> appears for Candidate Name and the input is not accepted as a selected candidate. Existing rows may remain visible.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Reset.</td>
+<td>Candidate Name and its validation message clear.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inf-01---inspect-my-info-and-existing-personal-details">INF-01 - Inspect My Info and existing personal details</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open My Info &gt; Personal Details.</td>
+<td>The profile for <code>Archana Singh</code> opens, including employee ID <code>1414</code> and personal-details fields.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open Contact Details, Emergency Contacts, Dependents, and Immigration in turn.</td>
+<td>Each section opens for the same signed-in employee and shows its saved details or an empty state.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Job, Salary, Report-to, Qualifications, and Memberships in turn.</td>
+<td>Each available section opens for the same employee without a page error.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Return to Personal Details and inspect Attachments.</td>
+<td>The attachment list or its empty state is displayed. Do not save or upload anything.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="per-01---filter-performance-indicators">PER-01 - Filter performance indicators</h3>
+<p><strong>Priority / severity:</strong> P2 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Performance &gt; Configure &gt; KPIs.</td>
+<td>The KPI search form and list appear.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Select <code>QA Engineer</code> in Job Title and select Search.</td>
+<td>Results include <code>Passed Tests</code> for <code>QA Engineer</code>, with minimum rate <code>0</code> and maximum rate <code>100</code>; unrelated job titles are excluded.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Reset.</td>
+<td>The job-title filter clears and the KPI list is restored.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="per-02---inspect-reviews-and-trackers">PER-02 - Inspect reviews and trackers</h3>
+<p><strong>Priority / severity:</strong> P2 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Performance &gt; Manage Reviews and select the employee review list.</td>
+<td>Employee, job title, review status, and date filters are displayed with results or an empty state.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open My Trackers and then Employee Trackers.</td>
+<td>Each tracker page opens with its applicable list or empty state.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open Configure &gt; Trackers.</td>
+<td>The tracker configuration list opens; do not add, edit, or delete a tracker.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dsh-01---verify-dashboard-and-quick-launch">DSH-01 - Verify dashboard and Quick Launch</h3>
+<p><strong>Priority / severity:</strong> P2 / S3</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Dashboard.</td>
+<td>Time at Work, My Actions, Quick Launch, Buzz Latest Posts, and employee distribution widgets load. Do not assert their changing counts.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Select <code>Apply Leave</code> in Quick Launch.</td>
+<td>The Apply Leave page opens.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Return to Dashboard and select <code>My Leave</code>.</td>
+<td>The My Leave page opens.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Return to Dashboard and select <code>My Timesheet</code>.</td>
+<td>The signed-in user's timesheet page opens.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dir-01---find-an-employee-in-directory">DIR-01 - Find an employee in Directory</h3>
+<p><strong>Priority / severity:</strong> P2 / S3</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Directory.</td>
+<td>Employee Name, Job Title, Location, Search, and Reset controls are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>Peter</code> in Employee Name and select the matching <code>Peter Mac Anderson</code> suggestion; select Search.</td>
+<td>The matching card shows <code>Peter Mac Anderson</code>, <code>Chief Financial Officer</code>, and <code>New York Sales Office</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Reset; choose <code>Chief Financial Officer</code> as Job Title and <code>New York Sales Office</code> as Location; select Search.</td>
+<td>The Peter Mac Anderson card is present and displayed cards match the selected filters.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Select Reset.</td>
+<td>Employee, job-title, and location filters clear.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mnt-01---verify-the-maintenance-access-gate">MNT-01 - Verify the maintenance access gate</h3>
+<p><strong>Priority / severity:</strong> P1 / S1</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; select Maintenance.</td>
+<td>Administrator Access requests password confirmation before critical functions are accessible.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter <code>WrongPasswordForQAOnly</code> and select Confirm once.</td>
+<td>Access is not granted and an invalid-credentials message is displayed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Cancel.</td>
+<td>The user leaves the confirmation page without accessing or changing maintenance records.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="clm-01---review-an-existing-employee-claim">CLM-01 - Review an existing employee claim</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Claim &gt; Employee Claims.</td>
+<td>Claim search filters and the claim list are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enter reference ID <code>202307180000002</code> and select Search.</td>
+<td>The result shows <code>Archana Singh</code>, event <code>Medical Reimbursement</code>, currency <code>Canadian Dollar</code>, amount <code>1,250.12</code>, and status <code>Submitted</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select View Details for reference <code>202307180000002</code>.</td>
+<td>The claim details open for the same reference and employee. Do not approve, reject, or otherwise change it.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Open My Claims and Submit Claim.</td>
+<td>The respective list and submission form open; do not submit a claim.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="clm-02---inspect-claim-configuration-and-assignment">CLM-02 - Inspect claim configuration and assignment</h3>
+<p><strong>Priority / severity:</strong> P1 / S2</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; open Claim &gt; Configuration.</td>
+<td>The available claim configuration options are displayed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open Claim &gt; Employee Claims &gt; Assign Claim.</td>
+<td>The assignment form opens with employee and event controls.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leave required fields empty and attempt to continue.</td>
+<td>Required-field validation is shown and no claim is assigned.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="buz-01---browse-the-social-feed">BUZ-01 - Browse the social feed</h3>
+<p><strong>Priority / severity:</strong> P3 / S3</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign in with <code>Admin</code> / <code>admin123</code>; select Buzz.</td>
+<td>Buzz Newsfeed opens with the post editor and feed or an empty state.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Select <code>Most Liked Posts</code>, then <code>Most Commented Posts</code>.</td>
+<td>The feed reloads for each selected ordering without a page error.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select <code>Most Recent Posts</code> and inspect the visible post controls.</td>
+<td>The recent feed and available interaction controls are displayed. Do not post, comment, like, share, or delete.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rationale">Rationale</h2>
+<p>Authentication, employee identity, leave, time, and maintenance are ranked highest because errors can expose sensitive information or affect HR records, approvals, and attendance. Claim and recruitment checks follow the same business-risk approach. Performance, directory, dashboard, and Buzz navigation receive lower execution priority where the read-only defect has less immediate impact.</p>
+<p>Existing records connect the cases across modules: the <code>Admin</code> account is checked in Admin, and employee ID <code>1414</code> is checked in PIM and My Info. Fixed negative inputs exercise validation without changing shared data. Because the demo is shared and mutable, its current records are prerequisites rather than guaranteed permanent test data.</p>
+<p>Successful user administration, employee changes and termination, leave application and approval, time entry and approval, hiring, performance reviews, claim submission and approval, purge, and Buzz interactions are not verified by these read-only cases. Form availability or validation is not evidence that those workflows work end to end.</p>
+<h2 id="priority-and-severity-ranking">Priority and severity ranking</h2>
+<p>Priority: <strong>P0</strong> every build, <strong>P1</strong> full regression, <strong>P2</strong> scheduled regression, <strong>P3</strong> periodic. Severity: <strong>S1</strong> critical/security/data integrity, <strong>S2</strong> major business impact, <strong>S3</strong> moderate usability or navigation impact.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Rank</th>
+<th>Case</th>
+<th>Priority</th>
+<th>Severity</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>AUTH-01</td>
+<td>P0</td>
+<td>S1</td>
+<td>Authentication and session termination protect access.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>AUTH-02</td>
+<td>P0</td>
+<td>S1</td>
+<td>Invalid credentials must not grant access.</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>PIM-01</td>
+<td>P0</td>
+<td>S1</td>
+<td>Correct employee identity is fundamental to HR workflows.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>MNT-01</td>
+<td>P1</td>
+<td>S1</td>
+<td>Critical maintenance access needs credential confirmation.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>ADM-01</td>
+<td>P1</td>
+<td>S1</td>
+<td>Administrative account details affect access.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>LEA-01</td>
+<td>P1</td>
+<td>S1</td>
+<td>Leave configuration and balances affect staff entitlements.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>LEA-02</td>
+<td>P1</td>
+<td>S1</td>
+<td>Request and entitlement visibility affects leave administration.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>TIM-01</td>
+<td>P1</td>
+<td>S1</td>
+<td>Timesheet and attendance access affects working-time records.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>REC-01</td>
+<td>P1</td>
+<td>S1</td>
+<td>Vacancy and candidate visibility supports hiring.</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>AUTH-03</td>
+<td>P1</td>
+<td>S2</td>
+<td>Missing credentials must be validated.</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>ADM-02</td>
+<td>P1</td>
+<td>S2</td>
+<td>Configuration is used by employee filters and records.</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>PIM-02</td>
+<td>P1</td>
+<td>S2</td>
+<td>Empty search and reset must not show misleading employee results.</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>PIM-03</td>
+<td>P1</td>
+<td>S2</td>
+<td>Employee forms and reports support core administration.</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>INF-01</td>
+<td>P1</td>
+<td>S2</td>
+<td>Self-service information must be accessible for the correct employee.</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>TIM-02</td>
+<td>P1</td>
+<td>S2</td>
+<td>Project lookup supports timesheet allocation.</td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td>CLM-01</td>
+<td>P1</td>
+<td>S2</td>
+<td>Claim details and status affect financial review.</td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td>CLM-02</td>
+<td>P1</td>
+<td>S2</td>
+<td>Claim configuration and assignment support expense handling.</td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td>PER-01</td>
+<td>P2</td>
+<td>S2</td>
+<td>KPI configuration affects performance evaluation.</td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td>PER-02</td>
+<td>P2</td>
+<td>S2</td>
+<td>Review and tracker access supports performance management.</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>DIR-01</td>
+<td>P2</td>
+<td>S3</td>
+<td>Directory filters support employee discovery.</td>
+</tr>
+<tr>
+<td style="text-align:right">21</td>
+<td>DSH-01</td>
+<td>P2</td>
+<td>S3</td>
+<td>Dashboard links support daily navigation.</td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td>REC-02</td>
+<td>P2</td>
+<td>S3</td>
+<td>Invalid search input should be rejected clearly.</td>
+</tr>
+<tr>
+<td style="text-align:right">23</td>
+<td>BUZ-01</td>
+<td>P3</td>
+<td>S3</td>
+<td>Feed browsing has lower immediate business impact.</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>
