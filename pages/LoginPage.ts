@@ -25,9 +25,10 @@ export default class LoginPage extends BasePage {
     }
     async clickOnLoginBtn(){
         await this.actions.click(this.loginButton)
+        await this.assertions.waitForPageToLoad()
     }
 
     async assertInvalidCredentialMsgIsVisible(){
-        await this.assertions.expectToBeTrue(await this.invalidCredentialMsg)
+        await this.assertions.expectToBeVisible(this.invalidCredentialMsg)
     }
 }

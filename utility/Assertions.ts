@@ -33,15 +33,15 @@ export default class Assertions {
         });
     }
 
-    async expectToBeTrue(elementLocator: Locator){
+    async expectToBeVisible(elementLocator: Locator){
         const stepDescription: string = `Expect element to be visible: ${elementLocator.description()}`
         await test.step(stepDescription, async () => {
             console.log(stepDescription)
             try {
-                expect.poll(async () => (await elementLocator.isVisible()), {timeout: 2000}).toBe(true)
+                await expect(elementLocator).toBeVisible();
 
             } catch (error) {
-                console.error(`Failed to wait for page to load`)
+                console.error(`The element: ${elementLocator.description()} is not visible`)
                 throw error;
             }
         });
